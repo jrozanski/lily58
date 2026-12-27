@@ -40,7 +40,7 @@ To flash: put the nice!nano into bootloader mode (double-tap reset), it mounts a
 | 2     | SYMBOL | hold right thumb key|
 | 3     | MOUSE  | both thumb keys held (mo 3 on both NAV and SYMBOL) |
 
-Each half has an EC11 encoder. The stock shield defines only `left_encoder` (enabled on both halves, since it has no `status = "disabled"`), so both knobs were sensor index 0 and always hit the first `sensor-bindings` entry. `config/lily58.keymap` now defines a `right_encoder` node (same pins — mirrored PCB) and lists both in `&sensors`: left = sensor index 0, right = index 1. `config/lily58_right.overlay` enables `right_encoder` and disables `left_encoder` for the right build only. Each layer's `sensor-bindings` binds the two indices independently (left: volume up/down; right: page up/down).
+Each half has an EC11 encoder. The stock shield defines only `left_encoder` (enabled on both halves, since it has no `status = "disabled"`), so both knobs were sensor index 0 and always hit the first `sensor-bindings` entry. `config/lily58.keymap` now defines a `right_encoder` node (same pins — mirrored PCB) and lists both in `&sensors`: left = sensor index 0, right = index 1. `config/lily58_right.overlay` enables `right_encoder` and disables `left_encoder`; `config/lily58_left.overlay` disables `right_encoder`. ZMK concatenates these per-shield overlays before the shield's own dtsi, so they must target nodes by path (`/encoder_left`, `/encoder_right`), not by label — top-level `&label` references there fail with "undefined node label". Each layer's `sensor-bindings` binds the two indices independently (left: volume up/down; right: page up/down).
 
 ## Key Config Options
 

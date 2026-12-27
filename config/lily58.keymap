@@ -27,16 +27,16 @@
 
 / {
     // Encoder node for the right half, mirroring left_encoder (the PCB halves
-    // are symmetric, so both encoders sit on the same pro_micro pins). Enabled
-    // for the right build by config/lily58_right.overlay, which also disables
-    // left_encoder; the stock shield leaves left_encoder enabled on both
-    // halves, which is why both knobs shared sensor index 0 so far.
+    // are symmetric, so both encoders sit on the same pro_micro pins). Its
+    // status is set per half: config/lily58_left.overlay disables it and
+    // config/lily58_right.overlay enables it while disabling left_encoder,
+    // which the stock shield otherwise leaves enabled on both halves (the
+    // reason both knobs used to share sensor index 0).
     right_encoder: encoder_right {
         compatible = "alps,ec11";
         a-gpios = <&pro_micro 21 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;
         b-gpios = <&pro_micro 20 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;
         steps = <80>;
-        status = "disabled";
     };
 
     combos {

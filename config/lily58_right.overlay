@@ -1,15 +1,19 @@
 /*
- * Applied only to the lily58_right build. The stock shield defines a single
- * encoder (left_encoder) with no status override, so it ends up enabled on
- * both halves. Here the right half gets its own sensor: left_encoder is
- * disabled and right_encoder (defined in lily58.keymap) is enabled, making
- * the right knob sensor index 1 in the shared &sensors list.
+ * Applied only to the lily58_right build. ZMK concatenates this overlay
+ * before the shield's own overlay, so shield labels like &left_encoder
+ * cannot be referenced here — target the nodes by path instead. The stock
+ * shield defines a single encoder (left_encoder) with no status override,
+ * so it ends up enabled on both halves. Disable it here and enable the
+ * right_encoder node from lily58.keymap, giving the right knob its own
+ * entry (sensor index 1) in the shared &sensors list.
  */
 
-&left_encoder {
-    status = "disabled";
-};
+/ {
+    encoder_left {
+        status = "disabled";
+    };
 
-&right_encoder {
-    status = "okay";
+    encoder_right {
+        status = "okay";
+    };
 };

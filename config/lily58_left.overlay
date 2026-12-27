@@ -1,0 +1,15 @@
+/*
+ * Applied only to the lily58_left build. ZMK concatenates this overlay
+ * before the shield's own overlay, so shield labels like &left_encoder
+ * cannot be referenced here — target the node by path instead. The
+ * right_encoder node is defined in lily58.keymap; keep it disabled on the
+ * left half so only the left knob drives sensor index 0, and the right
+ * knob's slot (index 1) exists solely for events relayed from the right
+ * half.
+ */
+
+/ {
+    encoder_right {
+        status = "disabled";
+    };
+};
