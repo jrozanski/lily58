@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-ZMK firmware configuration for a Lily58 split keyboard. Hardware: nice!nano v2 controllers, nice!view displays, EC11 rotary encoder on the left side.
+ZMK firmware configuration for a Lily58 split keyboard. Hardware: nice!nano v2 controllers, nice!view displays, EC11 rotary encoder on each half.
 
 ## Building Firmware
 
@@ -26,8 +26,8 @@ To flash: put the nice!nano into bootloader mode (double-tap reset), it mounts a
 
 ## Split Keyboard Architecture
 
-- **Right side = BLE central**: connects to the host (PC/phone)
-- **Left side = BLE peripheral**: connects to the right side only
+- **Left side = BLE central**: connects to the host (PC/phone). Set by `ZMK_SPLIT_ROLE_CENTRAL` default in the stock lily58 shield's `Kconfig.defconfig`
+- **Right side = BLE peripheral**: connects to the left side only
 - Both halves use the `nice_view_adapter nice_view` shield for the display
 - The left half includes the `studio-rpc-usb-uart` snippet enabling ZMK Studio over USB
 
@@ -40,7 +40,7 @@ To flash: put the nice!nano into bootloader mode (double-tap reset), it mounts a
 | 2     | SYMBOL | hold right thumb key|
 | 3     | MOUSE  | both thumb keys held (mo 3 on both NAV and SYMBOL) |
 
-The EC11 encoder on the left side is bound to volume up/down on all layers via `sensor-bindings`.
+Each half has an EC11 encoder. The stock shield defines only `left_encoder` (enabled on both halves, since it has no `status = "disabled"`), so both knobs were sensor index 0 and always hit the first `sensor-bindings` entry. `config/lily58.keymap` now defines a `right_encoder` node (same pins — mirrored PCB) and lists both in `&sensors`: left = sensor index 0, right = index 1. `config/lily58_right.overlay` enables `right_encoder` and disables `left_encoder` for the right build only. Each layer's `sensor-bindings` binds the two indices independently (left: volume up/down; right: page up/down).
 
 ## Key Config Options
 
